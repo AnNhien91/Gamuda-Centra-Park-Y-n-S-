@@ -455,12 +455,55 @@
     </div>
   </section>
 
+  <!-- ============ TIẾN ĐỘ ============ -->
+  <% const pg = project.progress; const cover = pg.groups[0].photos[0]; %>
+  <section class="section progress" id="tien-do" aria-labelledby="pg-title">
+    <div class="container">
+      <div class="section-head section-head-split">
+        <div>
+          <p class="eyebrow reveal">07 — Tiến độ dự án <span class="tag-soft"><%= pg.month %></span></p>
+          <h2 class="section-title reveal" id="pg-title">Hình ảnh <em>thực tế</em><br>từ công trường</h2>
+        </div>
+        <p class="section-intro reveal"><%= pg.summary %></p>
+      </div>
+
+      <div class="pg-feature">
+        <button class="pg-photo pg-cover reveal" type="button" data-lightbox="progress-site" data-src="<%= img(cover.src) %>" data-caption="<%= cover.caption %> – <%= pg.month %>" aria-label="Xem ảnh: <%= cover.caption %>">
+          <img src="<%= img(cover.src, 800) %>" srcset="<%= img(cover.src, 800) %> 800w, <%= img(cover.src) %> 1600w" sizes="(min-width: 960px) 62vw, 100vw" alt="<%= cover.caption %>" width="1600" height="900" loading="lazy" decoding="async">
+          <span class="zoom-hint"><%- icon('maximize') %> Phóng to</span>
+        </button>
+        <ul class="pg-notes reveal">
+          <% pg.highlights.forEach(h => { %>
+            <li><h3><%= h.title %></h3><p><%= h.text %></p></li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div class="chips pg-tabs" role="tablist" aria-label="Nhóm ảnh tiến độ">
+        <% pg.groups.forEach((g, i) => { %>
+          <button class="chip <%= i === 0 ? 'is-active' : '' %>" type="button" role="tab" id="pgtab-<%= g.id %>" aria-selected="<%= i === 0 %>" aria-controls="pgpanel-<%= g.id %>" data-tab-group="progress" data-tab="<%= g.id %>"><%= g.name %> <span class="chip-count"><%= g.photos.length %></span></button>
+        <% }) %>
+      </div>
+      <% pg.groups.forEach((g, i) => { %>
+        <div class="pg-grid" id="pgpanel-<%= g.id %>" role="tabpanel" aria-labelledby="pgtab-<%= g.id %>" data-panel-group="progress" data-panel="<%= g.id %>" <%= i === 0 ? '' : 'hidden' %>>
+          <% g.photos.forEach(p => { if (p === cover) return; %>
+            <button class="pg-photo" type="button" data-lightbox="progress-<%= g.id %>" data-src="<%= img(p.src) %>" data-caption="<%= p.caption %> – <%= pg.month %>" aria-label="Xem ảnh: <%= p.caption %>">
+              <img src="<%= img(p.src, 800) %>" alt="" width="800" height="450" loading="lazy" decoding="async">
+              <span class="pg-cap"><%= p.caption %></span>
+            </button>
+          <% }) %>
+        </div>
+      <% }) %>
+      <p class="note">Ảnh cập nhật <%= pg.month.toLowerCase() %>, nguồn: Mayhomes Realty. Ảnh ghép phối cảnh chỉ mang tính minh họa.</p>
+    </div>
+  </section>
+
   <!-- ============ THƯ VIỆN ============ -->
   <section class="section gallery" id="thu-vien" aria-labelledby="ga-title">
     <div class="container">
       <div class="section-head section-head-split">
         <div>
-          <p class="eyebrow reveal">07 — Thư viện</p>
+          <p class="eyebrow reveal">08 — Thư viện</p>
           <h2 class="section-title reveal" id="ga-title">Hình ảnh <em>phối cảnh</em> dự án</h2>
         </div>
         <div class="chips" role="group" aria-label="Lọc ảnh">
@@ -489,7 +532,7 @@
     </div>
     <div class="container contact-grid">
       <div class="contact-info">
-        <p class="eyebrow eyebrow-light reveal">08 — Liên hệ tư vấn</p>
+        <p class="eyebrow eyebrow-light reveal">09 — Liên hệ tư vấn</p>
         <h2 class="section-title light reveal" id="ct-title">Sở hữu căn hộ <em>view hồ</em><br>ngay từ giai đoạn đầu</h2>
         <ul class="perks reveal">
           <li><%- icon('check') %> Bảng giá & giỏ hàng cập nhật trực tiếp từ Chủ đầu tư</li>
@@ -529,7 +572,7 @@
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="container faq-grid">
       <div>
-        <p class="eyebrow reveal">09 — Hỏi đáp</p>
+        <p class="eyebrow reveal">10 — Hỏi đáp</p>
         <h2 class="section-title reveal" id="faq-title">Câu hỏi <em>thường gặp</em></h2>
         <p class="section-intro reveal">Chưa thấy câu trả lời bạn cần? Gọi <a href="tel:<%= agent.phone %>" data-track="call_click"><%= agent.phoneDisplay %></a> để được tư vấn trực tiếp.</p>
       </div>

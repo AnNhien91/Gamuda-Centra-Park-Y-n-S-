@@ -304,6 +304,50 @@ const project = {
     { date: 'Q1/2027', title: 'Ký HĐMB', text: 'Dự kiến ký hợp đồng mua bán.' },
     { date: 'Q4/2029', title: 'Bàn giao', text: 'Dự kiến bàn giao căn hộ cho cư dân.' },
   ],
+  /**
+   * Tiến độ xây dựng. Cập nhật tháng mới: thay nội dung và ảnh bên dưới.
+   * Mỗi ảnh cần 2 file trong public/images: <src>.webp (1600px) và <src>-800.webp (800px).
+   */
+  progress: {
+    month: 'Tháng 12/2026',
+    summary: 'Kết cấu cả ba tòa đã lên khỏi mặt đất. Trên công trường, các khối tháp đang được thi công cột và sàn bê tông.',
+    highlights: [
+      { title: 'Cả 3 tòa cùng thi công', text: 'Ba khối tháp được triển khai song song trên toàn khu đất.' },
+      { title: 'Đang lên cột và sàn', text: 'Cốt thép cột đã dựng trên mặt sàn, cần phân phối bê tông đặt tại từng khối.' },
+      { title: 'Tổng thầu Phục Hưng Holdings', text: 'Nhiều cẩu tháp đã được lắp dựng trên công trường.' },
+    ],
+    groups: [
+      {
+        id: 'site', name: 'Công trường',
+        photos: [
+          { src: 'progress-2026-12-site-01', caption: 'Toàn cảnh công trường nhìn từ phía kênh, kết cấu cả 3 tòa đã lên khỏi mặt đất' },
+          { src: 'progress-2026-12-site-02', caption: 'Ba khối tháp nối tiếp nhau dọc mặt nước' },
+          { src: 'progress-2026-12-site-03', caption: 'Công trường nhìn theo trục dự án, phía sau là hồ và cây xanh' },
+          { src: 'progress-2026-12-site-04', caption: 'Thi công sàn và cột các khối tháp' },
+          { src: 'progress-2026-12-site-05', caption: 'Công trường sát mặt kênh, nhìn về khu dân cư phía sau' },
+          { src: 'progress-2026-12-site-06', caption: 'Các khối tháp và hệ cẩu tháp trên công trường' },
+          { src: 'progress-2026-12-site-07', caption: 'Cốt thép cột và cần phân phối bê tông trên mặt sàn' },
+          { src: 'progress-2026-12-site-08', caption: 'Mặt sàn một tòa tháp nhìn thẳng từ trên cao' },
+          { src: 'progress-2026-12-site-09', caption: 'Chi tiết lõi tháp và các cánh sàn nhìn từ trên cao' },
+        ],
+      },
+      {
+        id: 'area', name: 'Toàn cảnh & kết nối',
+        photos: [
+          { src: 'progress-2026-12-area-01', caption: 'Vị trí dự án giữa Công viên Yên Sở, hồ Yên Sở và đường Vành đai 3' },
+          { src: 'progress-2026-12-area-02', caption: 'Ảnh ghép phối cảnh 3 tòa tháp trên hiện trạng thực tế' },
+          { src: 'progress-2026-12-area-03', caption: 'Ảnh ghép mặt bằng tổng thể trên nền công trường' },
+          { src: 'progress-2026-12-area-04', caption: 'Khu đất dự án nhìn từ đường lớn phía trước' },
+          { src: 'progress-2026-12-area-05', caption: 'Khu vực xung quanh dự án nhìn từ trên cao' },
+          { src: 'progress-2026-12-area-06', caption: 'Đường Vành đai 3 đi giữa hồ Yên Sở và Công viên Yên Sở' },
+          { src: 'progress-2026-12-area-07', caption: 'Hướng từ hồ Linh Đàm về dự án theo đường Vành đai 3' },
+          { src: 'progress-2026-12-area-08', caption: 'Nút giao cao tốc Pháp Vân – Cầu Giẽ với Vành đai 3' },
+          { src: 'progress-2026-12-area-09', caption: 'Hướng từ đường Giải Phóng và Vành đai 2.5 về dự án' },
+          { src: 'progress-2026-12-area-10', caption: 'Giao thông trên tuyến đường trên cao gần dự án' },
+        ],
+      },
+    ],
+  },
   gallery: [
     { src: 'aerial-towers', cat: 'phoi-canh', caption: 'Toàn cảnh 3 tòa tháp bên hồ' },
     { src: 'sky-garden', cat: 'tien-ich', caption: 'Vườn trên cao tầng tiện ích' },
