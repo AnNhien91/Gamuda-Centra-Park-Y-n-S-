@@ -47,8 +47,8 @@ const project = {
     { label: 'Mật độ xây dựng', value: '20,5%' },
     { label: 'Chỗ đỗ xe', value: '1 chỗ / 1 căn hộ, đường dốc riêng từng tháp' },
     { label: 'Khởi công', value: 'Quý 1/2026' },
-    { label: 'Mở bán chính thức', value: 'Tháng 12/2026 (dự kiến)' },
-    { label: 'Ký HĐMB', value: 'Quý 1/2027 (dự kiến)' },
+    { label: 'Mở bán chính thức', value: 'Tháng 12/2026' },
+    { label: 'Ký HĐMB', value: 'Từ 28/12/2026 (dự kiến, theo lịch của Chủ đầu tư)' },
     { label: 'Bàn giao dự kiến', value: 'Quý 4/2029' },
     { label: 'Giá bán đợt 1', value: 'Chỉ từ 92 triệu/m² (sau chiết khấu, đã gồm VAT, chưa gồm KPBT)' },
   ],
@@ -58,10 +58,24 @@ const project = {
     unit: 'triệu/m²',
     note: 'Đơn giá sau chiết khấu, áp dụng thanh toán tiêu chuẩn, đã bao gồm VAT, chưa bao gồm kinh phí bảo trì (KPBT).',
   },
+  /** Ưu đãi mở bán. `until` = thời điểm tự ẩn khỏi website (giờ Việt Nam); bỏ trống = luôn hiện. */
   offers: [
-    { value: '1%', label: 'Chiết khấu', sub: 'Ưu đãi đặt chỗ sớm' },
-    { value: '24 tháng', label: 'Miễn phí QLVH', sub: 'Phí quản lý vận hành' },
-    { value: '92 tr/m²', label: 'Giá chỉ từ', sub: 'Thanh toán tiêu chuẩn' },
+    { value: '92 tr/m²', label: 'Giá chỉ từ', sub: 'Theo tiến độ chuẩn' },
+    { value: '10%', label: 'Chiết khấu đến', sub: 'Theo tiến độ thanh toán' },
+    { value: '1%', label: 'Ký HĐMB sớm', sub: 'Ký trước ngày 31/01/2027', until: '2027-02-01T00:00:00+07:00' },
+    { value: '1%', label: 'Miễn bảo lãnh NH', sub: 'Khách chọn không nhận bảo lãnh ngân hàng' },
+  ],
+  promos: [
+    { title: 'Bốc thăm 1 cây vàng', text: 'Ký HĐMB trước ngày 15/01/2027: 10 khách hàng may mắn nhất có cơ hội nhận 1 cây vàng.', until: '2027-01-16T00:00:00+07:00' },
+    { title: 'Bốc thăm 5 chỉ vàng', text: 'Ký HĐMB từ 16/01/2027 đến 31/01/2027: 10 khách hàng may mắn nhất có cơ hội nhận 5 chỉ vàng.', until: '2027-02-01T00:00:00+07:00' },
+    { title: 'Khách đã đặt chỗ sớm', text: 'Chiết khấu 1% và miễn phí quản lý vận hành 2 năm, áp dụng cho khách hoàn thành đặt chỗ trước ngày 24/12/2026.', until: '2027-02-01T00:00:00+07:00' },
+  ],
+  /** Pháp lý — nguồn: tài liệu dự án 22/12/2026 */
+  legal: [
+    { date: '31/12/2007', title: 'Giấy chứng nhận đăng ký đầu tư', text: 'Chứng nhận lần đầu năm 2007, thay đổi lần thứ 02 ngày 28/05/2025.' },
+    { date: '07/04/2020', title: 'Quy hoạch chi tiết 1/500', text: 'UBND Thành phố Hà Nội phê duyệt điều chỉnh cục bộ tại ô quy hoạch HH2.' },
+    { date: '19/03/2026', title: 'Giấy phép xây dựng', text: 'Sở Xây dựng Hà Nội cấp cho Chung cư hỗn hợp HH2.' },
+    { date: '14/12/2026', title: 'Giấy phép mở bán', text: 'Văn bản 28799/SXD-QLN của Sở Xây dựng Hà Nội về 2.605 căn hộ hình thành trong tương lai.' },
   ],
   /** Phân khu chức năng theo tầng */
   zones: [
@@ -93,8 +107,8 @@ const project = {
   /** Các mốc chính hiển thị trên hero */
   milestones: [
     { label: 'Giá chỉ từ', value: '92 tr/m²' },
-    { label: 'Mở bán chính thức', value: 'T12/2026' },
-    { label: 'Ký HĐMB dự kiến', value: 'Q1/2027' },
+    { label: 'Giấy phép mở bán', value: '14/12/2026' },
+    { label: 'Ký HĐMB dự kiến', value: 'Từ 28/12/2026' },
     { label: 'Bàn giao dự kiến', value: 'Q4/2029' },
   ],
   stats: [
@@ -234,13 +248,16 @@ const project = {
     { title: 'Sân bóng rổ', text: 'Sân thể thao ngoài trời giữa hàng cây, cho cư dân vận động mỗi ngày.', image: 'basketball' },
     { title: 'Sân chơi đa thế hệ', text: 'Không gian vui chơi cho trẻ nhỏ, đường dạo cho ông bà ngay trong vườn.', image: 'playground' },
   ],
-  /** Chính sách bán hàng ĐỢT 1 (dự kiến) — nguồn: tài liệu chính sách bán hàng Gamuda Central Park */
+  /**
+   * Chính sách mở bán — nguồn: tài liệu dự án 22/12/2026.
+   * `discount` = chiết khấu theo tiến độ (%), máy tính dòng tiền dùng số này để quy đổi đơn giá.
+   */
   paymentPlans: [
     {
-      id: 'standard', name: 'Tiến độ chuẩn', en: 'Standard', badgeLabel: 'Trước bàn giao', badge: '50%',
+      id: 'standard', name: 'Tiến độ chuẩn', en: 'Standard', discount: 2, badgeLabel: 'Trước bàn giao', badge: '50%',
       summary: 'Ký HĐMB 10% · 5 đợt đầu chỉ 2%/đợt · 6 đợt tiếp 5%/đợt · 45% khi nhận nhà',
       steps: [
-        { name: 'Ký HĐMB', time: 'Q1/2027', pct: 10, key: true },
+        { name: 'Ký HĐMB', time: 'T12/2026', pct: 10, key: true },
         { name: 'Đợt 1 – 5', time: '+3 → +15 tháng', pct: 10, note: '2%/đợt · 3 tháng/đợt' },
         { name: 'Đợt 6 – 11', time: '+18 → +33 tháng', pct: 30, note: '5%/đợt · 3 tháng/đợt' },
         { name: 'Bàn giao', time: 'Q4/2029', pct: 45, key: true },
@@ -248,10 +265,10 @@ const project = {
       ],
     },
     {
-      id: 'relax', name: 'Tiến độ thảnh thơi', en: 'Easy', badgeLabel: 'Giãn', badge: '6 tháng/đợt',
+      id: 'relax', name: 'Tiến độ thảnh thơi', en: 'Low Down Payment', discount: 0, badgeLabel: 'Giãn', badge: '6 tháng/đợt',
       summary: '4 đợt đầu giãn 6 tháng/đợt, chỉ 3 – 5% mỗi đợt · 45% khi nhận nhà',
       steps: [
-        { name: 'Ký HĐMB', time: 'Q1/2027', pct: 10, key: true },
+        { name: 'Ký HĐMB', time: 'T12/2026', pct: 10, key: true },
         { name: 'Đợt 1', time: '+6 tháng', pct: 3 },
         { name: 'Đợt 2', time: '+12 tháng', pct: 3 },
         { name: 'Đợt 3', time: '+18 tháng', pct: 5 },
@@ -263,20 +280,21 @@ const project = {
       ],
     },
     {
-      id: 'fast', name: 'Tiến độ nhanh', en: 'Fast', badgeLabel: 'Trong 2 tháng', badge: '50%',
+      id: 'fast', name: 'Tiến độ nhanh', en: 'Fast', discount: 10, badgeLabel: 'Trong 2 tháng', badge: '50%',
       summary: 'Thanh toán 50% trong 2 tháng đầu, sau đó không phát sinh đợt nào đến khi nhận nhà',
       steps: [
-        { name: 'Ký HĐMB', time: 'Q1/2027', pct: 30, key: true },
+        { name: 'Ký HĐMB', time: 'T12/2026', pct: 30, key: true },
         { name: 'Đợt 1', time: '+2 tháng', pct: 20 },
         { name: 'Bàn giao', time: 'Q4/2029', pct: 45, key: true },
         { name: 'Cấp sổ', time: 'Sau bàn giao', pct: 5, key: true },
       ],
     },
     {
-      id: 'loan', name: 'Hỗ trợ lãi suất', en: 'Interest Support', badgeLabel: 'NH giải ngân', badge: '70%',
+      id: 'loan', name: 'Hỗ trợ lãi suất', en: 'Interest Support', discount: 0, badgeLabel: 'NH giải ngân', badge: '70%',
       summary: 'Khách chỉ cần 30% vốn tự có · ngân hàng giải ngân 70% từ đợt 1 đến bàn giao',
+      note: 'Ngân hàng tài trợ vay đến 80% giá trị căn hộ. Gamuda Land Việt Nam hỗ trợ lãi suất trong 24 tháng, tối đa 10%/năm cho 70% giá trị căn hộ. Hết thời gian hỗ trợ, khách trả lãi theo hợp đồng vay.',
       steps: [
-        { name: 'Ký HĐMB', time: 'Q1/2027', pct: 10, own: 10, key: true },
+        { name: 'Ký HĐMB', time: 'T12/2026', pct: 10, own: 10, key: true },
         { name: 'Đợt 1', time: '+6 tháng', pct: 10, bank: 10 },
         { name: 'Đợt 2', time: '+9 tháng', pct: 5, bank: 5 },
         { name: 'Đợt 3', time: '+12 tháng', pct: 5, bank: 5 },
@@ -288,20 +306,30 @@ const project = {
       ],
     },
     {
-      id: 'special', name: 'Tiến độ đặc biệt', en: 'Monthly', badgeLabel: 'Chỉ', badge: '1%/tháng',
+      id: 'special', name: 'Tiến độ đặc biệt', en: 'First-time Homeowner', discount: 3, badgeLabel: 'Chỉ', badge: '1%/tháng',
       summary: 'Ký HĐMB 10% · sau đó chỉ 1% mỗi tháng trong 35 tháng · 50% khi nhận nhà',
       steps: [
-        { name: 'Ký HĐMB', time: 'Q1/2027', pct: 10, key: true },
+        { name: 'Ký HĐMB', time: 'T12/2026', pct: 10, key: true },
         { name: 'Đợt 1 – 35', time: '+1 → +35 tháng', pct: 35, note: '1%/đợt · mỗi tháng 1 đợt' },
         { name: 'Bàn giao', time: 'Q4/2029', pct: 50, key: true },
+        { name: 'Cấp sổ', time: 'Sau bàn giao', pct: 5, key: true },
+      ],
+    },
+    {
+      id: 'overseas', name: 'Người nước ngoài', en: 'Overseas', discount: 2, badgeLabel: 'Đều', badge: '5%/đợt',
+      summary: 'Dành cho khách hàng nước ngoài · ký HĐMB 10% · 8 đợt đều 5%, 3 tháng/đợt · 45% khi nhận nhà',
+      steps: [
+        { name: 'Ký HĐMB', time: 'T12/2026', pct: 10, key: true },
+        { name: 'Đợt 1 – 8', time: '+3 → +24 tháng', pct: 40, note: '5%/đợt · 3 tháng/đợt' },
+        { name: 'Bàn giao', time: 'Q4/2029', pct: 45, key: true },
         { name: 'Cấp sổ', time: 'Sau bàn giao', pct: 5, key: true },
       ],
     },
   ],
   timeline: [
     { date: 'Q1/2026', title: 'Khởi công', text: 'Chính thức khởi công xây dựng dự án.', done: true },
-    { date: 'T12/2026', title: 'Mở bán chính thức', text: 'Dự kiến mở bán, nhận đặt chỗ đợt 1.' },
-    { date: 'Q1/2027', title: 'Ký HĐMB', text: 'Dự kiến ký hợp đồng mua bán.' },
+    { date: '14/12/2026', title: 'Giấy phép mở bán', text: 'Sở Xây dựng Hà Nội ban hành văn bản cho 2.605 căn hộ.', done: true },
+    { date: '28/12/2026', title: 'Ký HĐMB', text: 'Dự kiến bắt đầu ký, theo lịch chính thức của Chủ đầu tư.' },
     { date: 'Q4/2029', title: 'Bàn giao', text: 'Dự kiến bàn giao căn hộ cho cư dân.' },
   ],
   /**
@@ -389,7 +417,15 @@ const project = {
     },
     {
       q: 'Khi nào dự án bàn giao?',
-      a: 'Dự án khởi công Quý 1/2026, dự kiến mở bán chính thức tháng 12/2026 và ký hợp đồng mua bán Quý 1/2027 và bàn giao căn hộ Quý 4/2029 (theo chính sách bán hàng đợt 1).',
+      a: 'Dự án khởi công Quý 1/2026, có giấy phép mở bán ngày 14/12/2026, dự kiến bắt đầu ký hợp đồng mua bán từ 28/12/2026 và bàn giao căn hộ Quý 4/2029.',
+    },
+    {
+      q: 'Pháp lý dự án đến đâu?',
+      a: 'Dự án có giấy chứng nhận đăng ký đầu tư (31/12/2007, thay đổi ngày 28/05/2025), phê duyệt quy hoạch 1/500 (07/04/2020), giấy phép xây dựng (19/03/2026) và giấy phép mở bán (14/12/2026). Bạn nên yêu cầu xem bản đầy đủ của các văn bản này trước khi ký hợp đồng.',
+    },
+    {
+      q: 'Đặt cọc bao nhiêu và khi nào ký hợp đồng mua bán?',
+      a: 'Mức đặt cọc là 100 triệu đồng/căn. Hợp đồng mua bán dự kiến bắt đầu ký từ 28/12/2026, lịch cụ thể theo thông báo chính thức của Chủ đầu tư.',
     },
     {
       q: 'Dự án có đủ chỗ đỗ xe không?',
@@ -397,11 +433,15 @@ const project = {
     },
     {
       q: 'Có hỗ trợ vay ngân hàng không?',
-      a: 'Có. Với phương án Hỗ trợ lãi suất, khách chỉ cần thanh toán 30% (ký HĐMB 10%, bàn giao 15%, cấp sổ 5%), ngân hàng giải ngân 70% từ đợt 1 đến khi bàn giao. Điều kiện vay và mức hỗ trợ cụ thể theo chính sách của chủ đầu tư và ngân hàng tại thời điểm ký.',
+      a: 'Có. Với phương án Hỗ trợ lãi suất, khách chỉ cần thanh toán 30% (ký HĐMB 10%, bàn giao 15%, cấp sổ 5%), ngân hàng giải ngân 70% từ đợt 1 đến khi bàn giao. Ngân hàng tài trợ vay đến 80% giá trị căn hộ; Gamuda Land Việt Nam hỗ trợ lãi suất trong 24 tháng, tối đa 10%/năm cho 70% giá trị căn hộ. Hết thời gian hỗ trợ, khách trả lãi theo hợp đồng vay. Điều kiện vay và mức hỗ trợ cụ thể theo chính sách của chủ đầu tư và ngân hàng tại thời điểm ký.',
     },
     {
       q: 'Giá bán đợt 1 là bao nhiêu?',
-      a: 'Giá chỉ từ 92 triệu/m² — đơn giá sau chiết khấu, áp dụng thanh toán tiêu chuẩn, đã bao gồm VAT, chưa bao gồm kinh phí bảo trì. Đợt 1 có thêm chiết khấu 1% ưu đãi đặt chỗ sớm và miễn phí phí quản lý vận hành 24 tháng.',
+      a: 'Giá chỉ từ 92 triệu/m² — đơn giá sau chiết khấu, áp dụng thanh toán tiêu chuẩn, đã bao gồm VAT, chưa bao gồm kinh phí bảo trì. Đơn giá thực tế tùy căn, tiến độ thanh toán và điều kiện chiết khấu của từng khách.',
+    },
+    {
+      q: 'Các mức chiết khấu hiện nay?',
+      a: 'Theo tiến độ thanh toán: tiến độ nhanh 10%, đặc biệt 3%, chuẩn và người nước ngoài 2%. Ngoài ra có chiết khấu 1% khi ký hợp đồng mua bán trước ngày 31/01/2027 và 1% cho khách chọn không nhận bảo lãnh ngân hàng.',
     },
     {
       q: 'Làm sao để nhận bảng giá và chọn căn đẹp?',

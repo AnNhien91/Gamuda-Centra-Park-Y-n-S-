@@ -46,4 +46,4 @@ npm run check          # kiểm tra cấu hình trước khi deploy
 
 ## Lưu ý pháp lý
 
-Website ghi rõ là trang của chuyên viên tư vấn độc lập, **không phải website chính thức của Gamuda Land**. Hình ảnh phối cảnh và mặt bằng lấy từ tài liệu bán hàng của dự án; chính sách bán hàng đang là bản **dự kiến**, cần cập nhật khi Chủ đầu tư công bố chính thức.
+Website ghi rõ là trang của chuyên viên tư vấn độc lập, **không phải website chính thức của Gamuda Land**. Hình ảnh phối cảnh và mặt bằng lấy từ tài liệu bán hàng của dự án; chính sách bán hàng lấy theo tài liệu dự án **22/12/2026**, cần cập nhật khi Chủ đầu tư thay đổi. Ưu đãi có trường `until` trong `config/site.js` sẽ tự ẩn khi hết hạn.

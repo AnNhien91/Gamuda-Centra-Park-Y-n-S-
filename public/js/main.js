@@ -411,7 +411,10 @@
     const plan = currentPlan(); if (!plan) return;
     const area = num(areaInput);
     const unit = num(unitInput); // triệu/m²
-    const price = area * unit * 1e6;
+    // Đơn giá nhập vào là giá tiến độ chuẩn → quy đổi sang phương án đang chọn theo chênh lệch chiết khấu
+    const baseDiscount = DATA.plans.find((p) => p.id === 'standard')?.discount || 0;
+    const planUnit = unit * (100 - (plan.discount || 0)) / (100 - baseDiscount);
+    const price = area * planUnit * 1e6;
     const isLoan = plan.id === 'loan';
 
     calcTable.innerHTML = plan.steps.map((s) => {
@@ -427,6 +430,7 @@
     const before = plan.steps.slice(0, handoverIdx < 0 ? plan.steps.length : handoverIdx).reduce((a, s) => a + s.pct, 0);
     const rows = [
       ['Giá trị căn hộ (tạm tính)', money(price), true],
+      [`Đơn giá quy đổi${plan.discount ? ` (chiết khấu ${plan.discount}%)` : ''}`, planUnit.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tr/m²'],
       [`Thanh toán trước bàn giao (${before}%)`, money(price * before / 100)],
     ];
     if (isLoan) {
