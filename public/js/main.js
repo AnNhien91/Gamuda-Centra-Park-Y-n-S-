@@ -406,16 +406,33 @@
     return DATA.plans.find((p) => p.id === active?.dataset.tab) || DATA.plans[0];
   }
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Đơn giá nhập vào là giá tiến độ chuẩn → quy đổi sang phương án khác theo chênh lệch chiết khấu
+  function planUnitPrice(plan, unit) {
+    const base = DATA.plans.find((p) => p.id === 'standard')?.discount || 0;
+    return unit * (100 - (plan.discount || 0)) / (100 - base);
+  }
   function renderCalc() {
     if (!calcTable || !areaInput || !unitInput) return;
     const plan = currentPlan(); if (!plan) return;
     const area = num(areaInput);
     const unit = num(unitInput); // triệu/m²
-    // Đơn giá nhập vào là giá tiến độ chuẩn → quy đổi sang phương án đang chọn theo chênh lệch chiết khấu
-    const baseDiscount = DATA.plans.find((p) => p.id === 'standard')?.discount || 0;
-    const planUnit = unit * (100 - (plan.discount || 0)) / (100 - baseDiscount);
+    const planUnit = planUnitPrice(plan, unit);
     const price = area * planUnit * 1e6;
     const isLoan = plan.id === 'loan';
+
+    $$('[data-calc-plan]').forEach((b) => {
+      const p = DATA.plans.find((x) => x.id === b.dataset.calcPlan); if (!p) return;
+      const total = area * planUnitPrice(p, unit) * 1e6;
+      b.classList.toggle('is-active', p === plan);
+      b.setAttribute('aria-pressed', String(p === plan));
+      $('[data-plan-price]', b).textContent = money(total);
+      $('[data-plan-first]', b).textContent = money(total * p.steps[0].pct / 100);
+    });
+    const nameEl = $('[data-calc-name]'); const descEl = $('[data-calc-desc]');
+    if (nameEl && nameEl.textContent !== plan.name) {
+      nameEl.textContent = plan.name;
+      descEl.textContent = [plan.summary, plan.note].filter(Boolean).join('. ');
+    }
 
     calcTable.innerHTML = plan.steps.map((s) => {
       const parts = [];
@@ -453,6 +470,14 @@
   areaInput?.addEventListener('input', () => syncArea(areaInput.value));
   areaRange?.addEventListener('input', () => syncArea(areaRange.value));
   unitInput?.addEventListener('input', renderCalc);
+  // Nút chọn phương án trong bảng tính: đổi luôn tab phía trên, giữ nguyên vị trí đang xem
+  $$('[data-calc-plan]').forEach((b) => b.addEventListener('click', () => {
+    const tab = $(`[data-tab-group="plan"][data-tab="${b.dataset.calcPlan}"]`); if (!tab) return;
+    const top = b.getBoundingClientRect().top;
+    activateTab(tab);
+    const shift = b.getBoundingClientRect().top - top;
+    if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+  }));
   $$('.calc-presets [data-area]').forEach((b) => b.addEventListener('click', () => syncArea(b.dataset.area)));
   syncArea(areaInput?.value || 61);
 })();

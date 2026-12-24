@@ -431,8 +431,19 @@
           <span class="calc-icon"><%- icon('calculator') %></span>
           <div>
             <h3 class="calc-title" id="calc-title">Dự tính dòng tiền</h3>
-            <p class="calc-sub">Nhập diện tích và đơn giá tiến độ chuẩn. Đơn giá tự quy đổi theo chiết khấu của phương án đang chọn ở trên.</p>
+            <p class="calc-sub">Chọn phương án thanh toán, nhập diện tích và giá tiến độ chuẩn. Số tiền từng đợt tự tính theo chiết khấu của phương án.</p>
           </div>
+        </div>
+        <p class="calc-step" id="calc-plan-label">Chọn phương án thanh toán</p>
+        <div class="calc-plans" role="group" aria-labelledby="calc-plan-label">
+          <% project.paymentPlans.forEach((p, i) => { %>
+            <button class="calc-plan <%= i === 0 ? 'is-active' : '' %>" type="button" aria-pressed="<%= i === 0 %>" data-calc-plan="<%= p.id %>">
+              <span class="calc-plan-name"><%= p.name %></span>
+              <span class="calc-plan-ck"><%= p.discount ? `Chiết khấu ${p.discount}%` : 'Không chiết khấu' %></span>
+              <span class="calc-plan-price" data-plan-price></span>
+              <span class="calc-plan-first">Ký HĐMB <span data-plan-first></span></span>
+            </button>
+          <% }) %>
         </div>
         <div class="calc-body">
           <div class="calc-input">
@@ -463,6 +474,7 @@
             <dl class="calc-summary" data-calc-summary></dl>
           </div>
           <div class="calc-table-wrap">
+            <p class="calc-current" aria-live="polite"><strong data-calc-name></strong><span data-calc-desc></span></p>
             <table class="calc-table" data-calc-table>
               <caption class="sr-only">Lịch thanh toán dự tính</caption>
               <thead><tr><th scope="col">Đợt</th><th scope="col">Thời điểm</th><th scope="col">Tỷ lệ</th><th scope="col">Số tiền</th></tr></thead>
